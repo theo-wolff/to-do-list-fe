@@ -1,0 +1,29 @@
+<div class="d-flex justify-content-center align-items-center vh-100 flex-column">
+  <div class="d-flex gap-2">
+    <button class="btn btn-primary" (click)="getTasksDone(true)">Done</button>
+    <button class="btn btn-primary" (click)="getTasksDone(false)">Not Done</button>
+    <button class="btn btn-secondary" (click)="getTasksSortedByTitle(false)">Asc</button>
+    <button class="btn btn-secondary" (click)="getTasksSortedByTitle(true)">Desc</button>
+    <button class="btn btn-secondary" (click)="createTask()">Create</button>
+  </div>
+  <table class="table w-50">
+    <thead>
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col">Title</th>
+        <th scope="col">Done</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (task of tasks(); track task.id; let i = $index) {
+        <tr>
+          <th>{{i+1}}</th>
+          <td>{{ task.title }}</td>
+          <td>{{ task.done ? 'Yes' : 'No' }}</td>
+        </tr>
+      }  
+    </tbody>
+  </table>
+</div>
+
+
