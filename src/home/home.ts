@@ -1,4 +1,4 @@
-import { Component, OnInit, Signal, signal } from '@angular/core';
+import { Component, computed, OnInit, Signal, signal } from '@angular/core';
 import { TasksService } from '../services/tasksService';
 import { Task } from '../interfaces/tasks-interface';
 import { Router } from '@angular/router';
@@ -11,6 +11,8 @@ import { Router } from '@angular/router';
 })
 export class Home implements OnInit {
   tasks: Signal<Task[]>;
+    
+  
 
   constructor(private tasksService: TasksService,
       private router: Router,
@@ -22,8 +24,29 @@ export class Home implements OnInit {
     this.tasksService.getTasks();
   }
 
-  getTasksDone(isDone: boolean) {
-    this.tasksService.getTasksDone(isDone);
+  getTasksDone($event: any) {
+    const isDone = $event.target.checked;
+    if(isDone){
+      this.tasksService.getTasksDone(isDone);
+      
+    } else {
+      this.tasksService.getTasks();
+    }
+  }
+
+  getTasksNotDone($event: any) {
+    const isDone = $event.target.value;
+    switch (isDone) {
+      case 'all':
+        this.tasksService.getTasks();
+        break;
+      case 'on':
+        this.tasksService.getTasksDone(true);
+        break;
+      case 'off':
+        this.tasksService.getTasksDone(false);
+        break;
+    }
   }
 
   getTasksSortedByTitle(isDsc: boolean) {
@@ -32,6 +55,10 @@ export class Home implements OnInit {
 
   createTask() {
     this.router.navigate(['/create']);
+  }
+
+  deleteTask(taskId: number) {
+    this.tasksService.deleteTask(taskId);
   }
 
 }

@@ -39,5 +39,10 @@ export class TasksService {
       return this.tasks;
   }
 
+  deleteTask(taskId: number): void {
+      this.http.delete(TasksService.API_URL + "/" + taskId).subscribe(() => {
+          this.getTasks();
+      });
+  }
 
 }

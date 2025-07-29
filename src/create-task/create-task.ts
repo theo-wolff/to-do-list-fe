@@ -2,10 +2,11 @@ import { Component } from '@angular/core';
 import { Task, Tasks } from '../interfaces/tasks-interface';
 import { TasksService } from '../services/tasksService';
 import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { RouterLink, RouterOutlet } from '@angular/router';
 
 @Component({
   selector: 'app-create-task',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './create-task.html',
   styleUrl: './create-task.css'
 })
