@@ -2,15 +2,19 @@ import { Component, computed, OnInit, Signal, signal } from '@angular/core';
 import { TasksService } from '../services/tasksService';
 import { Task } from '../interfaces/tasks-interface';
 import { Router } from '@angular/router';
+import { FormsModule, NgModel } from '@angular/forms';
 
 @Component({
   selector: 'app-home',
-  imports: [],
+  imports: [FormsModule],
   templateUrl: './home.html',
-  styleUrl: './home.css'
+  styleUrl: './home.css',
+  standalone: true,
 })
 export class Home implements OnInit {
   tasks: Signal<Task[]>;
+  doneFilter: string = "null";
+  isDsc: string = "default";
     
   
 
@@ -21,44 +25,23 @@ export class Home implements OnInit {
   }
 
   ngOnInit() {
-    this.tasksService.getTasks();
+    this.tasksService.getTasksDsc("default");
   }
 
-  getTasksDone($event: any) {
-    const isDone = $event.target.checked;
-    if(isDone){
-      this.tasksService.getTasksDone(isDone);
-      
+  getTasks() {
+    console.log("Fetching tasks with doneFilter:", this.doneFilter, "and isDsc:", this.isDsc);
+    if(this.doneFilter !== "null") {
+      this.tasksService.getTasks(this.doneFilter, this.isDsc);
     } else {
-      this.tasksService.getTasks();
+      this.tasksService.getTasksDsc(this.isDsc);
     }
   }
-
-  getTasksNotDone($event: any) {
-    const isDone = $event.target.value;
-    switch (isDone) {
-      case 'all':
-        this.tasksService.getTasks();
-        break;
-      case 'on':
-        this.tasksService.getTasksDone(true);
-        break;
-      case 'off':
-        this.tasksService.getTasksDone(false);
-        break;
-    }
-  }
-
-  getTasksSortedByTitle(isDsc: boolean) {
-    this.tasksService.getTasksSortedByTitle(isDsc);
-  }
-
   createTask() {
     this.router.navigate(['/create']);
   }
 
   deleteTask(taskId: number) {
-    this.tasksService.deleteTask(taskId);
+    this.tasksService.deleteTask(taskId, this.isDsc, this.doneFilter);
   }
 
 }

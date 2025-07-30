@@ -13,23 +13,17 @@ export class TasksService {
 
   constructor(private http: HttpClient) { }
 
-  getTasks(): void{
-      this.http.get<Tasks>(TasksService.API_URL).subscribe((tasks) => {
+  getTasks(doneFilter: string, isDsc: string): void{
+      this.http.get<Tasks>(TasksService.API_URL + "?isDone=" + doneFilter + "&isDsc=" + isDsc).subscribe((tasks) => {
           this.tasks.set(tasks.tasks);
       });
   }
 
-  getTasksDone(isDone: boolean): void {
-      this.http.get<Tasks>(TasksService.API_URL + "?isDone=" + isDone).subscribe((tasks) => {
-          this.tasks.set(tasks.tasks);
-      });
-  }
-
-  getTasksSortedByTitle(isDsc: boolean): void {
-    this.http.get<Tasks>(TasksService.API_URL + "/title?isDsc=" + isDsc).subscribe((tasks) => {
-        this.tasks.set(tasks.tasks);
-    });
-  }
+    getTasksDsc(isDsc: string): void{
+        this.http.get<Tasks>(TasksService.API_URL + "?isDsc=" + isDsc).subscribe((tasks) => {
+            this.tasks.set(tasks.tasks);
+        });
+    }
 
   createTask(task: Task): Observable<Task> {
       return this.http.post<Task>(TasksService.API_URL, task);
@@ -39,9 +33,13 @@ export class TasksService {
       return this.tasks;
   }
 
-  deleteTask(taskId: number): void {
+  deleteTask(taskId: number, isDsc: string, doneFilter: string): void {
       this.http.delete(TasksService.API_URL + "/" + taskId).subscribe(() => {
-          this.getTasks();
+        if(doneFilter !== "null") {
+          this.getTasks(doneFilter, isDsc);
+        } else {
+          this.getTasksDsc(isDsc);
+        }
       });
   }
 
