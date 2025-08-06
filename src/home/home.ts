@@ -44,4 +44,14 @@ export class Home implements OnInit {
     this.tasksService.deleteTask(taskId, this.isDsc, this.doneFilter);
   }
 
+  editTask(taskId: number, isDone: boolean) {
+    const task: Task = { 
+      id: taskId, 
+      done: isDone 
+    };
+    
+    this.tasksService.editTask(task).subscribe(() => {
+      this.getTasks();
+    });
+  }
 }

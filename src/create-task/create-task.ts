@@ -14,6 +14,7 @@ export class CreateTask {
   form: FormGroup = new FormGroup({
     title: new FormControl("")
   });
+  errorMessage: string | null = null;
 
   constructor(private taskService: TasksService) {
   }
@@ -24,10 +25,12 @@ export class CreateTask {
     }
     this.taskService.createTask(task).subscribe({
       next: (createdTask: Task) => {
+        this.errorMessage = null;
         console.log('Task created successfully:', createdTask);
         this.form.reset();
       },
       error: (error) => {
+        this.errorMessage = error.error.message;
         console.error('Error creating task:', error);
       }
     })

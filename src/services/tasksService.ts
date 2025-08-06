@@ -43,4 +43,8 @@ export class TasksService {
       });
   }
 
+  editTask(task: Task): Observable<Task> {
+      return this.http.put<Task>(TasksService.API_URL + "/" + task.id, task);
+  }
+
 }
